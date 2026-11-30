@@ -24,7 +24,8 @@ const visibleText = decode(body
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' '));
+    .replace(/\s+/g, ' ')
+    .replace(/ ([.,?])/g, '$1'));
 const head = PAGE.slice(0, PAGE.indexOf('<body'));
 const metaDescription = head.match(/<meta name="description" content="([^"]+)"/)[1];
 const title = head.match(/<title>([^<]+)<\/title>/)[1];
@@ -82,6 +83,13 @@ describe('/ads/dexa-consult/ offer and copy', () => {
         // price and the membership floor stated in the FAQ.
         const amounts = new Set(visibleText.match(/\$\d[\d,]*/g));
         expect([...amounts].sort()).toEqual([REGULAR_PRICE, '$235', OFFER_PRICE].sort());
+    });
+
+    it('says the offer price is for new patients only, at the hero, in the FAQ and at the final CTA (Tom 2026-11-30)', () => {
+        expect(PAGE).toMatch(/OFFER_PRICE[^\n]*\n[^\n]*NEW PATIENTS ONLY/);
+        expect(visibleText).toContain(`${OFFER_PRICE} scan + consult, one visit New patient visit. Paid when you book. The scan alone is regularly ${REGULAR_PRICE}.`);
+        expect(visibleText).toContain(`Who gets the ${OFFER_PRICE} price? People new to Moonshot Medical. Existing patients book scans at the regular price.`);
+        expect(visibleText).toContain(`one visit, ${OFFER_PRICE} for new patients.`);
     });
 
     it('has one offer and one button: every booking link goes to the dexa-consult booker', () => {
