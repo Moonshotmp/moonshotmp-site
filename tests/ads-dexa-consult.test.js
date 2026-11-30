@@ -154,15 +154,28 @@ describe('/ads/dexa-consult/ attribution: a Facebook click reaches the booker', 
         expect(u.searchParams.get('utm_source')).toBe('facebook');
     });
 
-    it('a Facebook click never overwrites a stored Google click id', () => {
-        const storage = fakeStorage({
-            mmp_google_click_id: JSON.stringify({ gclid: 'Cj0KCQiA_google123', gbraid: null, wbraid: null, ts: Date.now() }),
-        });
-        const { hrefs } = landOnPage(FB_QUERY, storage);
-        const u = new URL(hrefs.bookCtaSticky);
-        expect(u.searchParams.get('gclid')).toBe('Cj0KCQiA_google123');
-        expect(u.searchParams.get('fbclid')).toBe('TESTCLICK123');
-        expect(JSON.parse(storage.map.get('mmp_google_click_id')).gclid).toBe('Cj0KCQiA_google123');
+    it('a Facebook click is not booked as a Google click, and the stored Google id survives for later', () => {
+        const google = JSON.stringify({ gclid: 'Cj0KCQiA_google123', gbraid: null, wbraid: null, ts: Date.now() });
+        const storage = fakeStorage({ mmp_google_click_id: google });
+        const fb = new URL(landOnPage(FB_QUERY, storage).hrefs.bookCtaSticky);
+        // The clinic uploads any booking carrying a gclid to Google Ads; a
+        // Facebook visit must not carry one.
+        expect(fb.searchParams.has('gclid')).toBe(false);
+        expect(fb.searchParams.get('fbclid')).toBe('TESTCLICK123');
+        expect(storage.map.get('mmp_google_click_id')).toBe(google);
+        // A later visit from a Google ad page without fbclid in the URL still
+        // forwards the stored Google id, as before this change.
+        const fresh = fakeStorage({ mmp_google_click_id: google });
+        const later = new URL(landOnPage('', fresh).hrefs.bookCtaTop);
+        expect(later.searchParams.get('gclid')).toBe('Cj0KCQiA_google123');
+    });
+
+    it("lets Meta's crawler read this page while /ads/ stays closed to everyone else", () => {
+        const robots = readFileSync(new URL('../robots.txt', import.meta.url), 'utf8');
+        const group = robots.split(/\n(?=User-agent:)/).find((g) => g.startsWith('User-agent: facebookexternalhit'));
+        expect(group).toContain('Allow: /ads/dexa-consult/');
+        expect(group).toContain('Disallow: /ads/');
+        expect(robots.split(/\n(?=User-agent:)/)[0]).toContain('Disallow: /ads/');
     });
 
     it('drops a malformed fbclid and an expired stored one instead of forwarding junk', () => {

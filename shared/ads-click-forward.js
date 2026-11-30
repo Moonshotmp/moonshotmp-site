@@ -67,8 +67,12 @@
     gbraid: gbraid && validClickId(gbraid) ? gbraid : null,
     wbraid: wbraid && validClickId(wbraid) ? wbraid : null,
   };
+  // A fresh Facebook click (fbclid in this URL) is not a Google click: do not
+  // stamp a stored Google id on it, or the clinic uploads that booking to
+  // Google Ads as a Google conversion. The stored id stays for later visits.
+  var freshFb = validClickId(urlParam('fbclid'));
   if (!click.gclid && !click.gbraid && !click.wbraid) {
-    var storedClick = readStore(CLICK_KEY);
+    var storedClick = freshFb ? null : readStore(CLICK_KEY);
     if (storedClick) click = storedClick;
   } else {
     // Persist the fresh click-id (90-day TTL), mirroring header.js shape.
