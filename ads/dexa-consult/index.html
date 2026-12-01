@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!--
+  /ads/dexa-consult/  Facebook/Instagram landing page (Tom 2026-11-30: 30-day,
+  $50/day paid-social test; kill line review by 2026-12-31).
+
+  OFFER (single source of truth):
+    OFFER_PRICE   = $99    DEXA Scan + Hormone Consult, paid when you book,
+                           NEW PATIENTS ONLY (Tom 2026-11-30)
+    REGULAR_PRICE = $150   the DEXA scan on its own (same number as /ads/dexa/)
+    BOOKER        = https://moonshot.moonshotehr.com/book/dexa-consult
+  Every price on the page is marked data-offer-price / data-regular-price.
+  To change the price, replace "$99" across this file; tests/ads-dexa-consult.test.js
+  fails if any marked price, button or the meta description disagrees with
+  OFFER_PRICE above, or if any booking link points anywhere but BOOKER.
+
+  Rules for this page: no tracking tags (see shared/header.js, 2026-04-30),
+  no drug names, no doctor/physician claims, one offer and one button.
+-->
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEXA Scan + Hormone Consult, $99 | Moonshot Medical, Park Ridge</title>
+    <meta name="description" content="See what your body is made of: fat, muscle, bone and visceral fat. A DEXA scan plus a sit-down with our nurse practitioner, $99, paid when you book. Park Ridge, IL.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://moonshotmp.com/medical/dexa-scan/">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+
+    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/cormorant-garamond-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/shared/critical.css">
+    <link rel="stylesheet" href="/shared/tailwind.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/shared/styles.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/shared/tailwind.css"><link rel="stylesheet" href="/shared/styles.css"></noscript>
+
+    <!-- Hero geometry before the async Tailwind sheet lands, so the first phone
+         screen (headline, price, button) holds still from first paint. -->
+    <style>
+        .hero-grid{display:grid;gap:2rem}
+        .hero-photo{aspect-ratio:4/5;overflow:hidden}
+        .hero-photo>img{display:block;width:100%;height:100%;object-fit:cover}
+        .offer-price{font-size:2.75rem;line-height:1;font-weight:700;color:#F0EEE9}
+        @media (min-width:768px){.hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;align-items:center}}
+    </style>
+</head>
+<body class="font-body selection:bg-brand-gray selection:text-brand-dark flex flex-col min-h-screen bg-brand-dark">
+
+    <!-- Ad-safe static header, same as the other /ads/* pages. -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <span class="text-brand-light font-bold text-lg tracking-widest">MOONSHOT MEDICAL</span>
+            <a href="tel:+12244354280" class="text-brand-light hover:text-brand-gray text-sm font-medium">
+                <span class="hidden sm:inline">Call </span>(224) 435-4280
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-20">
+
+        <!-- Hero: on a phone the headline, price and button sit above the fold; the photo follows. -->
+        <section class="pt-8 pb-16 md:py-20 bg-brand-dark">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="hero-grid">
+                    <div>
+                        <p class="text-brand-gray text-xs uppercase tracking-widest mb-3">Park Ridge, IL &middot; DEXA scan + hormone consult</p>
+                        <h1 class="text-3xl md:text-5xl font-bold text-brand-light mb-4">Find out what your body is actually made of</h1>
+                        <p class="text-brand-gray font-light mb-5">
+                            The scale gives you one number. A DEXA scan splits it into fat, muscle, bone and the visceral fat around your organs. Then our nurse practitioner sits down with you to go over it.
+                        </p>
+                        <div class="flex items-end gap-3 mb-1">
+                            <span class="offer-price" data-offer-price>$99</span>
+                            <span class="text-brand-gray text-sm pb-1">scan + consult, one visit</span>
+                        </div>
+                        <p class="text-brand-gray/80 text-sm mb-5">New patient visit. Paid when you book. The scan alone is regularly <span data-regular-price>$150</span>.</p>
+                        <div class="mb-4">
+                            <a id="bookCtaTop" href="https://moonshot.moonshotehr.com/book/dexa-consult"
+                               class="btn-primary text-lg px-8 py-4">Book Now, <span data-offer-price>$99</span></a>
+                        </div>
+                        <p class="text-sm"><span class="text-yellow-500" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span class="text-brand-light font-semibold">5.0 on Google</span><span class="text-brand-gray/80"> &middot; 163 reviews</span></p>
+                    </div>
+                    <div class="hero-photo aspect-[4/5] bg-brand-slate rounded-sm overflow-hidden">
+                        <img src="/images/dexa-hologic-front.webp" alt="Hologic Horizon DEXA scanner at Moonshot Medical in Park Ridge, IL" class="w-full h-full object-cover" width="1200" height="1500" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What a DEXA scan is, for someone who has never heard of one -->
+        <section class="py-16 bg-brand-light text-brand-dark">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">What is a DEXA scan?</h2>
+                <ul class="text-brand-slate font-light space-y-3 max-w-2xl mx-auto mb-12">
+                    <li>&#8226; A low-dose X-ray scan that measures your fat, muscle and bone, body part by body part.</li>
+                    <li>&#8226; You lie still on an open table in your regular clothes for about 7 minutes. No tube, no needles.</li>
+                    <li>&#8226; Less radiation than a cross-country flight.</li>
+                    <li>&#8226; Done on a Hologic Horizon scanner, and you see your results the same day.</li>
+                </ul>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <h3 class="font-bold mb-1">Body fat %</h3>
+                        <p class="text-brand-slate text-sm font-light">More accurate than calipers or scales</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-bold mb-1">Lean mass</h3>
+                        <p class="text-brand-slate text-sm font-light">Total muscle and where it is</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-bold mb-1">Bone density</h3>
+                        <p class="text-brand-slate text-sm font-light">Full bone mineral density</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-bold mb-1">Visceral fat</h3>
+                        <p class="text-brand-slate text-sm font-light">The fat around your organs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The visit, in three steps -->
+        <section class="py-16 bg-brand-dark">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-light text-center mb-10">What happens at your visit</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <div class="w-12 h-12 bg-brand-light text-brand-dark rounded-full flex items-center justify-center mb-4">
+                            <span class="font-bold">1</span>
+                        </div>
+                        <h3 class="font-bold text-brand-light mb-2">Get scanned</h3>
+                        <p class="text-brand-gray text-sm font-light">About 7 minutes on the table. Wear comfortable clothes with nothing metal. No referral needed.</p>
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 bg-brand-light text-brand-dark rounded-full flex items-center justify-center mb-4">
+                            <span class="font-bold">2</span>
+                        </div>
+                        <h3 class="font-bold text-brand-light mb-2">Go over it in person</h3>
+                        <p class="text-brand-gray text-sm font-light">Our nurse practitioner sits down with you the same visit and walks through your results. Talk through your energy, body composition and hormone health, and what bloodwork would tell you.</p>
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 bg-brand-light text-brand-dark rounded-full flex items-center justify-center mb-4">
+                            <span class="font-bold">3</span>
+                        </div>
+                        <h3 class="font-bold text-brand-light mb-2">A plan, if you want one</h3>
+                        <p class="text-brand-gray text-sm font-light">You leave with your report and clear next steps. If you want help changing your numbers, we lay out the options. No obligation.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 md:gap-8 mt-12 max-w-2xl mx-auto">
+                    <div>
+                        <div class="bg-white rounded-sm overflow-hidden shadow-lg">
+                            <img src="/images/dexa-report-overview.webp" alt="DEXA report: body composition overview with colormap" class="w-full" width="800" height="1035" loading="lazy">
+                        </div>
+                        <p class="text-brand-gray text-sm mt-3 text-center">Your body composition overview</p>
+                    </div>
+                    <div>
+                        <div class="bg-white rounded-sm overflow-hidden shadow-lg">
+                            <img src="/images/dexa-report-scorecard.webp" alt="DEXA scorecard with status indicators" class="w-full" width="800" height="1035" loading="lazy">
+                        </div>
+                        <p class="text-brand-gray text-sm mt-3 text-center">Your scorecard, part of an 8-page report</p>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                    <a id="bookCtaMid" href="https://moonshot.moonshotehr.com/book/dexa-consult"
+                       class="btn-primary text-lg px-8 py-4 inline-block">Book Now, <span data-offer-price>$99</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who it is for -->
+        <section class="py-16 bg-brand-light text-brand-dark">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">Who it&rsquo;s for</h2>
+                <ul class="text-brand-slate font-light space-y-3">
+                    <li>&#8226; People who train or lift regularly and want to see whether it is building muscle or not</li>
+                    <li>&#8226; Anyone low on energy who wants real data to start the conversation</li>
+                    <li>&#8226; Adults 35 and up who want a baseline to track from</li>
+                    <li>&#8226; Anyone who wants numbers before guessing at a diet, a program or a supplement</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Who you will see, and where -->
+        <section class="py-16 bg-brand-slate border-y border-white/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-[200px_1fr] gap-8 items-center mb-12">
+                    <div class="w-40 md:w-full mx-auto">
+                        <img src="/images/nichole-jakupovic.webp" alt="Nichole Jakupovic, nurse practitioner and Lead Medical Provider at Moonshot Medical" class="w-full rounded-sm" width="533" height="800" loading="lazy">
+                    </div>
+                    <div>
+                        <p class="text-brand-gray text-xs uppercase tracking-widest mb-2">Who you&rsquo;ll sit down with</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-brand-light mb-1">Nichole Jakupovic, MSN, APRN-FPA, FNP-BC</h2>
+                        <p class="text-brand-gray text-sm uppercase tracking-wider mb-4">Lead Medical Provider &middot; Moonshot Medical</p>
+                        <p class="text-brand-gray font-light">Nurse practitioner with over 16 years of healthcare experience and full practice authority in Illinois. Your scan and your sit-down happen at the same Park Ridge clinic, with the same team.</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-brand-dark/60 border border-brand-gray/30 rounded-sm p-6">
+                        <p class="text-brand-gray text-xs uppercase tracking-widest mb-2">Where</p>
+                        <p class="text-brand-light font-bold mb-1">542 Busse Hwy, Park Ridge, IL 60068</p>
+                        <p class="text-brand-gray font-light text-sm mb-3">Same building as Moonshot CrossFit.</p>
+                        <p class="text-brand-gray font-light text-sm">Call or text <a href="tel:+12244354280" class="underline hover:text-brand-light">(224) 435-4280</a></p>
+                    </div>
+                    <div class="bg-brand-dark/60 border border-brand-gray/30 rounded-sm p-6">
+                        <p class="text-brand-gray text-xs uppercase tracking-widest mb-2">Hours</p>
+                        <ul class="text-brand-gray font-light text-sm space-y-1">
+                            <li>Monday 7am to 4pm</li>
+                            <li>Tuesday 11am to 6pm</li>
+                            <li>Wednesday 9am to 7pm</li>
+                            <li>Thursday 11am to 6pm</li>
+                            <li>Friday 7am to 3pm</li>
+                            <li>Saturday 8am to 2pm</li>
+                            <li>Closed Sunday</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="py-16 bg-brand-light text-brand-dark">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">What patients say</h2>
+                <p class="text-center mb-10"><span class="text-yellow-500" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span class="font-semibold">5.0 on Google</span><span class="text-brand-slate"> &middot; 163 reviews</span></p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <blockquote class="bg-white border border-brand-slate/10 p-6 flex flex-col">
+                        <p class="text-brand-slate font-light text-sm leading-relaxed flex-1">&ldquo;I recently got a Dexa Scan at Moonshot Medical and Performance in Park Ridge and it was honestly really cool to see the breakdown of everything... The staff were really easy to work with and explained the results in a way that actually made sense.&rdquo;</p>
+                        <footer class="mt-4 text-xs"><span class="font-semibold text-brand-dark">Nick A.</span><span class="text-brand-slate/60"> &middot; Google Review &middot; March 2026</span></footer>
+                    </blockquote>
+                    <blockquote class="bg-white border border-brand-slate/10 p-6 flex flex-col">
+                        <p class="text-brand-slate font-light text-sm leading-relaxed flex-1">&ldquo;The entire staff was incredibly knowledgeable and professional. They took the time to answer all my questions with patience and care... The DEXA scan was quick and informative.&rdquo;</p>
+                        <footer class="mt-4 text-xs"><span class="font-semibold text-brand-dark">Phil P.</span><span class="text-brand-slate/60"> &middot; Google Review &middot; March 2026</span></footer>
+                    </blockquote>
+                </div>
+                <p class="text-brand-slate/60 text-xs text-center mt-6">Individual results vary. Reviews are shared with permission and reflect each patient&rsquo;s own experience.</p>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-16 bg-brand-light text-brand-dark border-t border-brand-slate/10">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-10">Common questions</h2>
+                <div class="space-y-4">
+                    <div class="bg-white border border-brand-slate/10 p-6">
+                        <h3 class="font-bold text-brand-dark mb-2">Does it hurt?</h3>
+                        <p class="text-brand-slate font-light text-sm">No. You lie still on a padded table while the scanner arm passes over you. No needles and no tube.</p>
+                    </div>
+                    <div class="bg-white border border-brand-slate/10 p-6">
+                        <h3 class="font-bold text-brand-dark mb-2">How long does it take?</h3>
+                        <p class="text-brand-slate font-light text-sm">The scan itself is about 7 minutes. Your sit-down with the nurse practitioner follows right after, in the same visit.</p>
+                    </div>
+                    <div class="bg-white border border-brand-slate/10 p-6">
+                        <h3 class="font-bold text-brand-dark mb-2">How do I prepare?</h3>
+                        <p class="text-brand-slate font-light text-sm">No food or drink for 2 hours before. Wear comfortable clothes with no metal (no zippers or underwire) and leave jewelry at home.</p>
+                    </div>
+                    <div class="bg-white border border-brand-slate/10 p-6">
+                        <h3 class="font-bold text-brand-dark mb-2">Who gets the <span data-offer-price>$99</span> price?</h3>
+                        <p class="text-brand-slate font-light text-sm">People new to Moonshot Medical. Existing patients book scans at the regular price.</p>
+                    </div>
+                    <div class="bg-white border border-brand-slate/10 p-6">
+                        <h3 class="font-bold text-brand-dark mb-2">Do I have to become a member?</h3>
+                        <p class="text-brand-slate font-light text-sm">No. <span data-offer-price>$99</span> covers the scan and the consult, paid when you book. There is nothing else to sign up for.</p>
+                    </div>
+                    <div class="bg-white border border-brand-slate/10 p-6">
+                        <h3 class="font-bold text-brand-dark mb-2">What if I want help with my hormones after?</h3>
+                        <p class="text-brand-slate font-light text-sm">The nurse practitioner will tell you whether bloodwork makes sense as a next step and what your options are. Hormone memberships start at $235/month.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-20 bg-brand-dark text-center border-t border-white/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-light mb-4">Stop guessing. Get your numbers.</h2>
+                <p class="text-brand-gray text-lg font-light mb-8">DEXA scan plus a sit-down with our nurse practitioner, one visit, <span data-offer-price>$99</span> for new patients.</p>
+                <a id="bookCtaBottom" href="https://moonshot.moonshotehr.com/book/dexa-consult"
+                   class="btn-primary text-lg px-10 py-4 inline-block">Book Now, <span data-offer-price>$99</span></a>
+                <p class="text-brand-gray/60 text-sm mt-6">
+                    Questions? Call or text <a href="tel:+12244354280" class="underline hover:text-brand-light">(224) 435-4280</a>
+                </p>
+                <p class="text-brand-gray/40 text-xs mt-4">
+                    Moonshot Medical &middot; 542 Busse Hwy, Park Ridge, IL 60068
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Ad-safe static footer, same as the other /ads/* pages. -->
+    <footer class="bg-brand-slate border-t border-white/10 py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-brand-gray text-sm">
+            <p class="mb-2">Moonshot Medical &middot; 542 Busse Hwy, Park Ridge, IL 60068</p>
+            <p class="mb-2"><a href="tel:+12244354280" class="hover:text-brand-light">(224) 435-4280</a></p>
+            <p class="text-xs text-brand-gray/60">No referral required</p>
+        </div>
+    </footer>
+
+    <!-- Mobile sticky booking bar. Hidden until the hero button scrolls away (ads-sticky-cta.js). -->
+    <div class="md:hidden" style="height: 84px;" aria-hidden="true"></div>
+    <div id="adsStickyCta" class="md:hidden" aria-hidden="true"
+         style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(16, 25, 33, 0.97); border-top: 1px solid rgba(255, 255, 255, 0.12); transform: translateY(110%); transition: transform 0.2s ease;">
+        <a id="bookCtaSticky" href="https://moonshot.moonshotehr.com/book/dexa-consult"
+           class="btn-primary text-lg py-3" style="display: block; text-align: center;">Book Now, <span data-offer-price>$99</span></a>
+    </div>
+
+    <!-- First-party attribution only: ads-click-forward.js stamps utm_*, gclid/gbraid/wbraid
+         and fbclid from the landing URL onto every moonshotehr.com/book link above. -->
+    <script src="/shared/attribution-capture.js" defer></script>
+    <script src="/shared/ads-click-forward.js" defer></script>
+    <script src="/shared/ads-sticky-cta.js" defer></script>
+
+</body>
+</html>

@@ -27,6 +27,7 @@
 
   var CLICK_KEY = 'mmp_google_click_id';
   var UTM_KEY = 'mmp_utm_attribution';
+  var FB_KEY = 'mmp_fb_click_id';
   var TTL_MS = 90 * 24 * 60 * 60 * 1000; // 90-day Google Ads attribution window
 
   // Match header.js validators exactly so storage stays consistent.
@@ -66,8 +67,12 @@
     gbraid: gbraid && validClickId(gbraid) ? gbraid : null,
     wbraid: wbraid && validClickId(wbraid) ? wbraid : null,
   };
+  // A fresh Facebook click (fbclid in this URL) is not a Google click: do not
+  // stamp a stored Google id on it, or the clinic uploads that booking to
+  // Google Ads as a Google conversion. The stored id stays for later visits.
+  var freshFb = validClickId(urlParam('fbclid'));
   if (!click.gclid && !click.gbraid && !click.wbraid) {
-    var storedClick = readStore(CLICK_KEY);
+    var storedClick = freshFb ? null : readStore(CLICK_KEY);
     if (storedClick) click = storedClick;
   } else {
     // Persist the fresh click-id (90-day TTL), mirroring header.js shape.
@@ -80,6 +85,21 @@
         landing_path: window.location.pathname,
       }));
     } catch (e) { /* private mode / quota - fail silent */ }
+  }
+
+  // -- 1b. Meta click-id (fbclid), for the Facebook/Instagram test that lands
+  // on /ads/dexa-consult/ (Tom 2026-11-30). Same rules as the Google ids, but
+  // its own key so a Facebook click never overwrites a stored Google click-id.
+  // The clinic booker does not store fbclid today; utm_* carry the Facebook
+  // attribution onto the appointment. fbclid rides along for matching later.
+  var fbclid = urlParam('fbclid');
+  if (fbclid && validClickId(fbclid)) {
+    try {
+      localStorage.setItem(FB_KEY, JSON.stringify({ fbclid: fbclid, ts: Date.now() }));
+    } catch (e) { /* fail silent */ }
+  } else {
+    var storedFb = readStore(FB_KEY);
+    fbclid = storedFb && typeof storedFb.fbclid === 'string' && validClickId(storedFb.fbclid) ? storedFb.fbclid : '';
   }
 
   // -- 2. Resolve UTMs: URL first, then persisted fallback ----------------
@@ -108,7 +128,7 @@
   // -- 3. Decorate the clinic booker CTAs ---------------------------------
   function decorate() {
     var haveSomething =
-      click.gclid || click.gbraid || click.wbraid ||
+      click.gclid || click.gbraid || click.wbraid || fbclid ||
       utm.utm_source || utm.utm_medium || utm.utm_campaign || utm.utm_term || utm.utm_content;
     if (!haveSomething) return;
 
@@ -122,6 +142,7 @@
         if (click.gclid && !u.searchParams.has('gclid')) u.searchParams.set('gclid', click.gclid);
         if (click.gbraid && !u.searchParams.has('gbraid')) u.searchParams.set('gbraid', click.gbraid);
         if (click.wbraid && !u.searchParams.has('wbraid')) u.searchParams.set('wbraid', click.wbraid);
+        if (fbclid && !u.searchParams.has('fbclid')) u.searchParams.set('fbclid', fbclid);
         for (var m = 0; m < utmFields.length; m++) {
           var f = utmFields[m];
           if (utm[f] && !u.searchParams.has(f)) u.searchParams.set(f, utm[f]);

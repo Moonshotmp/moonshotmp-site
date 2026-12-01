@@ -52,3 +52,18 @@ User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://moonshotmp.com/sitemap.xml
+
+# Meta's crawler fetches ad landing pages for ad review and link previews and
+# follows robots.txt. Its own group replaces the * rules for it, so it repeats
+# them, with the Facebook test landing page let through (Tom 2026-11-30).
+User-agent: facebookexternalhit
+Allow: /ads/dexa-consult/
+Disallow: /ads/
+Disallow: /partners/login.html
+Disallow: /partners/setup.html
+Disallow: /partners/manage.html
+Disallow: /partners/connect.html
+Disallow: /partners/checkout-success.html
+Disallow: /partners/success.html
+Disallow: /partners/cancel.html
+Disallow: /*?slug=
