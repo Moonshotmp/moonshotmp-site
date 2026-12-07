@@ -714,7 +714,6 @@
             { title: "Botox / Jeuveau", desc: "Aesthetic injectables in Park Ridge", url: "/medical/botox-park-ridge/", cat: "Medical" },
             { title: "Daily Tadalafil", desc: "Low-dose tadalafil for vascular health", url: "/medical/tadalafil/", cat: "Medical" },
             { title: "Mobile Blood Draw", desc: "On-site blood draw services for businesses", url: "/medical/mobile-blood-draw/", cat: "Medical" },
-            { title: "Coalition Mobile Blood Draw", desc: "Coalition partnership mobile blood draw event", url: "/medical/mobile-blood-draw/coalition/", cat: "Medical" },
             { title: "Moonshot vs Typical Clinics", desc: "What makes Moonshot different from typical hormone and weight loss clinics", url: "/medical/moonshot-vs-typical-clinic/", cat: "Medical" },
             { title: "TRT vs Enclomiphene", desc: "Which testosterone treatment is right for you", url: "/medical/trt-vs-enclomiphene/", cat: "Medical" },
             // Peptides

@@ -22,6 +22,10 @@ https://login.moonshotmp.com/* https://sso.evexias.com/7bc81991-bb6a-4975-a585-b
 https://register.moonshotmp.com/* https://onboarding.evexias.com/welcome/9660b1fe-c431-40fd-b734-b3d510391488/patient 301!
 
 # Legacy URL redirects
+# Mobile blood-draw event pages (Coalition, Above): one-off April 2026 events, checkout API deleted
+# from the clinic repo 2026-12 (security issue #6842). The hub page stays.
+/medical/mobile-blood-draw/coalition/* /medical/mobile-blood-draw/ 301
+/medical/mobile-blood-draw/above/* /medical/mobile-blood-draw/ 301
 /services /medical/ 301
 /services/ /medical/ 301
 /services/womens-hormone-optimization/ /medical/womens-hormones/ 301
